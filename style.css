@@ -1,0 +1,88 @@
+/* ==========================================
+   1. ĐỊNH KIỂU MẶC ĐỊNH (CHẾ ĐỘ XEM TRÊN DI ĐỘNG)
+   Bố cục một div dọc, các phần tử xếp chồng lên nhau
+   ========================================== */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f6fa;
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background-color: #2c3e50;
+    color: white;
+}
+
+.container {
+    display: flex;
+    flex-direction: column; /* Xếp dọc trên di động */
+    align-items: center;
+    padding: 20px;
+}
+
+.card {
+    width: 90%; /* Chiếm hầu hết chiều rộng màn hình nhỏ */
+    background-color: white;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card h2, .card p {
+    padding: 0 15px 15px 15px;
+}
+
+footer {
+    text-align: center;
+    padding: 15px;
+    background-color: #34495e;
+    color: white;
+}
+
+/* ==========================================
+   2. TRUY VẤN PHƯƠNG TIỆN #1 (MÁY TÍNH BẢNG - TỪ 772PX)
+   Bố cục thành hai div ngang chiếm 45% chiều rộng
+   ========================================== */
+@media screen and (min-width: 772px) {
+    .container {
+        flex-direction: row;
+        flex-wrap: wrap; /* Cho phép rớt dòng để tạo bố cục 2 cột */
+        justify-content: space-around;
+    }
+
+    /* Mục 1.a: Thẻ div chiếm 45% chiều rộng khung nhìn */
+    .card {
+        width: 45%;
+    }
+
+    /* Mục 1.a: Hình ảnh không chiếm quá 30% chiều cao khung nhìn (30vh) */
+    .card img {
+        max-height: 30vh;
+        object-fit: cover; /* Giúp ảnh không bị méo khi giới hạn chiều cao */
+    }
+}
+
+/* ==========================================
+   3. TRUY VẤN PHƯƠNG TIỆN #2 (MÀN HÌNH LỚN DESKTOP - TỪ 998PX)
+   Bố cục thành ba div ngang chiếm 30% chiều rộng
+   ========================================== */
+@media screen and (min-width: 998px) {
+    /* Mục 2.a: Thẻ div chiếm 30% chiều rộng khung nhìn */
+    .card {
+        width: 30%;
+    }
+
+    .container {
+        justify-content: space-between; /* Căn đều 3 cột song song */
+    }
+}
